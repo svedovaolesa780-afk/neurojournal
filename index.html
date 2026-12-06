@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="НейроЖурнал">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>НейроЖурнал</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#202638;--muted:#7d8495;--line:#e9ebf2;--blue:#6678c9;--blue2:#edf0ff;--green:#238568;--greenbg:#e6f5ef;--amber:#a76b18;--amberbg:#fff3dc;--red:#b64b58;--redbg:#ffedf0;--shadow:0 8px 26px rgba(34,44,75,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 14px;background:var(--bg);position:sticky;top:0;z-index:5}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:23px;font-weight:800;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;margin-top:3px}.date{font-size:12px;color:var(--muted);text-align:right}
+main{padding:4px 16px 20px;max-width:760px;margin:auto}.page{display:none}.page.active{display:block}
+h2{font-size:19px;margin:12px 0 12px;letter-spacing:-.3px}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow)}
+.stat .label{font-size:12px;color:var(--muted)}.stat .num{font-size:25px;font-weight:800;margin-top:7px;letter-spacing:-.6px}.stat .hint{font-size:11px;color:var(--muted);margin-top:4px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.section-head h2{margin:0}
+.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;font-size:13px;cursor:pointer}.btn.secondary{background:var(--blue2);color:var(--blue)}.btn.ghost{background:#f0f1f6;color:#535b70}.btn.danger{background:var(--redbg);color:var(--red)}.btn.full{width:100%}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
+.name{font-weight:700}.meta{font-size:12px;color:var(--muted);margin-top:4px}
+.pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:700;background:#f0f1f6;color:#666e80;white-space:nowrap}.pill.green{background:var(--greenbg);color:var(--green)}.pill.amber{background:var(--amberbg);color:var(--amber)}.pill.red{background:var(--redbg);color:var(--red)}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:none;border:0;color:#8b91a1;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:52px;padding:3px}nav button b{font-size:20px;font-weight:500}nav button.active{color:var(--blue);font-weight:800}
+input,select,textarea{width:100%;border:1px solid #dfe2eb;border-radius:11px;padding:12px;background:#fff;color:var(--ink);font:15px -apple-system,sans-serif;outline:none}
+label{font-size:12px;color:var(--muted);display:block;margin:12px 0 6px}
+.modal{position:fixed;inset:0;background:rgba(20,25,40,.38);display:none;align-items:flex-end;z-index:20}.modal.open{display:flex}.sheet{background:var(--bg);border-radius:22px 22px 0 0;width:100%;max-height:90vh;overflow:auto;padding:20px 18px calc(24px + env(safe-area-inset-bottom));}.sheet h2{margin:0 0 8px}.sheet-actions{display:flex;gap:9px;margin-top:18px}.sheet-actions>*{flex:1}
+.notice{background:#fff8e9;border:1px solid #f3e3bd;padding:12px;border-radius:13px;color:#795b22;font-size:12px;line-height:1.45;margin:12px 0}
+.search{margin:8px 0 12px}.money{font-weight:800;color:var(--green)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(min-width:650px){body{padding-bottom:20px}nav{position:sticky;top:0;bottom:auto;justify-content:center;gap:30px;border:0;border-bottom:1px solid var(--line)}header{position:static}main{padding-top:18px}.modal{align-items:center;justify-content:center}.sheet{max-width:520px;border-radius:22px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">НейроЖурнал</div><div class="sub">Личный кабинет специалиста</div></div><div class="date" id="todayLabel"></div></div></header>
+<main>
+<section class="page active" id="home">
+ <div class="grid">
+  <div class="stat"><div class="label">Детей в базе</div><div class="num" id="statKids">0</div><div class="hint">активные карточки</div></div>
+  <div class="stat"><div class="label">Занятий сегодня</div><div class="num" id="statToday">0</div><div class="hint">по постоянному расписанию</div></div>
+  <div class="stat"><div class="label">Начислено за месяц</div><div class="num" id="statMoney">0 ₽</div><div class="hint">по списанным занятиям</div></div>
+  <div class="stat"><div class="label">Мало занятий</div><div class="num" id="statLow">0</div><div class="hint">остаток 1–2 занятия</div></div>
+ </div>
+ <div class="section-head"><h2>Сегодня</h2><button class="btn secondary" onclick="showPage('schedule')">Всё расписание</button></div>
+ <div class="card" id="todayList"></div>
+ <div class="notice">Правило отмен: предупреждение ровно за 6 часов или раньше — не списываем. Менее чем за 6 часов — списываем. Для поздней отмены и неявки начисляется твоя доля 400 ₽.</div>
+</section>
+<section class="page" id="children">
+ <div class="section-head"><h2>Дети</h2><button class="btn" onclick="openChild()">＋ Добавить</button></div>
+ <input class="search" id="childSearch" placeholder="Поиск по имени" oninput="renderChildren()">
+ <div class="card" id="childrenList"></div>
+</section>
+<section class="page" id="schedule">
+ <div class="section-head"><h2>Расписание</h2><button class="btn" onclick="openSchedule()">＋ Добавить</button></div>
+ <div class="card" id="scheduleList"></div>
+</section>
+<section class="page" id="packages">
+ <div class="section-head"><h2>Абонементы</h2><button class="btn" onclick="openPackage()">＋ Покупка</button></div>
+ <div class="card" id="packageList"></div>
+</section>
+<section class="page" id="journal">
+ <div class="section-head"><h2>Журнал занятий</h2><button class="btn" onclick="openSession()">＋ Запись</button></div>
+ <div class="card" id="journalList"></div>
+</section>
+<section class="page" id="finance">
+ <h2>Финансы</h2>
+ <div class="grid">
+  <div class="stat"><div class="label">Начислено за месяц</div><div class="num money" id="finMonth">0 ₽</div></div>
+  <div class="stat"><div class="label">Всего начислено</div><div class="num" id="finAll">0 ₽</div></div>
+  <div class="stat"><div class="label">Оплачено родителями</div><div class="num" id="finPaid">0 ₽</div></div>
+  <div class="stat"><div class="label">Списано занятий</div><div class="num" id="finUsed">0</div></div>
+ </div>
+ <div class="section-head"><h2>Настройки</h2></div>
+ <div class="card">
+  <label>Твоя доля за списанное занятие, ₽</label><input id="rateInput" type="number" min="0" value="400">
+  <label>Порог отмены, часов</label><input id="hoursInput" type="number" min="0" value="6">
+  <button class="btn full" style="margin-top:14px" onclick="saveSettings()">Сохранить настройки</button>
+  <hr>
+  <button class="btn secondary full" onclick="exportData()">Скачать резервную копию</button>
+  <label>Восстановить из резервной копии</label><input type="file" id="importFile" accept="application/json" onchange="importData(event)">
+  <div class="notice">Данные хранятся в памяти браузера на этом iPhone. Не очищай историю Safari и данные сайтов, не удалив предварительно резервную копию. При смене устройства перенеси данные через экспорт/импорт.</div>
+ </div>
+</section>
+</main>
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>Главная</button>
+ <button data-page="children" onclick="showPage('children')"><b>♙</b>Дети</button>
+ <button data-page="schedule" onclick="showPage('schedule')"><b>▦</b>Расписание</button>
+ <button data-page="packages" onclick="showPage('packages')"><b>▤</b>Абонементы</button>
+ <button data-page="journal" onclick="showPage('journal')"><b>✓</b>Журнал</button>
+ <button data-page="finance" onclick="showPage('finance')"><b>₽</b>Финансы</button>
+</nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="row"><h2 id="modalTitle">Добавить</h2><button class="btn ghost" onclick="closeModal()">Закрыть</button></div><div id="modalBody"></div><div class="sheet-actions" id="modalActions"></div></div></div>
+<script>
+const KEY='neurojournal_local_v1';
+let db=load();
+function fresh(){return {children:[],schedule:[],packages:[],sessions:[],settings:{rate:400,hours:6}}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+const days=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+const dayOrder=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const todayISO=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const fmtDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
+const money=n=>(Number(n)||0).toLocaleString('ru-RU')+' ₽';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function childName(id){return db.children.find(x=>x.id===id)?.name||'Удалённый профиль'}
+function balance(id){let bought=db.packages.filter(p=>p.childId===id).reduce((a,p)=>a+Number(p.count),0);let used=db.sessions.filter(s=>s.childId===id&&s.charged).length;return bought-used}
+function monthSessions(){let m=todayISO().slice(0,7);return db.sessions.filter(s=>s.date.startsWith(m)&&s.charged)}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
+function openModal(title,body,saveLabel,fn){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modalActions').innerHTML=`<button class="btn ghost" onclick="closeModal()">Отмена</button><button class="btn" id="modalSave">${saveLabel||'Сохранить'}</button>`;document.getElementById('modal').classList.add('open');document.getElementById('modalSave').onclick=fn}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function childOptions(selected=''){return '<option value="">Выбери ребёнка</option>'+db.children.map(c=>`<option value="${c.id}" ${c.id===selected?'selected':''}>${esc(c.name)}</option>`).join('')}
+function openChild(id=''){let c=db.children.find(x=>x.id===id)||{};openModal(id?'Карточка ребёнка':'Новый ребёнок',`
+<label>Имя ребёнка</label><input id="fName" value="${esc(c.name||'')}" placeholder="Имя и фамилия">
+<label>Телефон родителя (необязательно)</label><input id="fPhone" value="${esc(c.phone||'')}" type="tel" placeholder="+7…">
+<label>Заметка (необязательно)</label><textarea id="fNote" rows="2">${esc(c.note||'')}</textarea>`,
+'Сохранить',()=>{let name=document.getElementById('fName').value.trim();if(!name){alert('Укажи имя ребёнка');return}if(id){Object.assign(c,{name,phone:document.getElementById('fPhone').value,note:document.getElementById('fNote').value})}else db.children.push({id:crypto.randomUUID(),name,phone:document.getElementById('fPhone').value,note:document.getElementById('fNote').value});closeModal();save()})}
+function openSchedule(id=''){let x=db.schedule.find(a=>a.id===id)||{};openModal('Регулярное занятие',`
+<label>Ребёнок</label><select id="sChild">${childOptions(x.childId)}</select>
+<label>День недели</label><select id="sDay">${dayOrder.map(d=>`<option ${x.day===d?'selected':''}>${d}</option>`).join('')}</select>
+<label>Время начала</label><input id="sTime" type="time" value="${x.time||'09:00'}">
+<label>Длительность, минут</label><input id="sDuration" type="number" min="1" value="${x.duration||40}">
+<label>Статус</label><select id="sActive"><option ${x.active!==false?'selected':''} value="yes">Активно</option><option ${x.active===false?'selected':''} value="no">На паузе</option></select>`,
+'Сохранить',()=>{let childId=document.getElementById('sChild').value;if(!childId){alert('Выбери ребёнка');return}let v={id:x.id||crypto.randomUUID(),childId,day:document.getElementById('sDay').value,time:document.getElementById('sTime').value,duration:Number(document.getElementById('sDuration').value)||40,active:document.getElementById('sActive').value==='yes'};if(x.id)Object.assign(x,v);else db.schedule.push(v);closeModal();save()})}
+function openPackage(){openModal('Новый абонемент',`
+<label>Ребёнок</label><select id="pChild">${childOptions()}</select>
+<label>Количество занятий</label><select id="pCount"><option>4</option><option>8</option><option>12</option></select>
+<label>Дата покупки</label><input id="pDate" type="date" value="${todayISO()}">
+<label>Сумма оплаты, ₽</label><input id="pPrice" type="number" min="0" placeholder="Например, 4000">
+<label>Комментарий</label><input id="pNote" placeholder="Необязательно">`,
+'Добавить',()=>{let childId=document.getElementById('pChild').value;if(!childId){alert('Выбери ребёнка');return}let count=Number(document.getElementById('pCount').value);db.packages.push({id:crypto.randomUUID(),childId,count,date:document.getElementById('pDate').value,price:Number(document.getElementById('pPrice').value)||0,note:document.getElementById('pNote').value});closeModal();save()})}
+function openSession(prefill={}){openModal('Отметить занятие',`
+<label>Ребёнок</label><select id="jChild">${childOptions(prefill.childId||'')}</select>
+<label>Дата занятия</label><input id="jDate" type="date" value="${prefill.date||todayISO()}">
+<label>Время начала</label><input id="jTime" type="time" value="${prefill.time||'09:00'}">
+<label>Статус</label><select id="jStatus"><option value="done">Проведено</option><option value="early">Отмена заранее (за 6 часов или раньше)</option><option value="late">Отмена поздно (менее чем за 6 часов)</option><option value="noshow">Неявка без предупреждения</option><option value="move">Перенос без списания</option></select>
+<label>Когда предупредили (для отмены)</label><input id="jNotice" type="datetime-local">
+<label>Комментарий</label><input id="jNote" placeholder="Необязательно">
+<div class="notice">Проведено, поздняя отмена и неявка списывают занятие и начисляют тебе ${money(db.settings.rate)}. Ранняя отмена и перенос не списывают.</div>`,
+'Сохранить запись',()=>{let childId=document.getElementById('jChild').value;if(!childId){alert('Выбери ребёнка');return}let status=document.getElementById('jStatus').value,date=document.getElementById('jDate').value,time=document.getElementById('jTime').value,notice=document.getElementById('jNotice').value;let charged=['done','late','noshow'].includes(status);if(status==='late'&&notice){let start=new Date(date+'T'+time),n=new Date(notice),diff=(start-n)/3600000;if(diff>=Number(db.settings.hours)){alert('По указанному времени предупреждение было не поздним. Выбери «Отмена заранее».');return}}if(status==='early'&&notice){let start=new Date(date+'T'+time),n=new Date(notice),diff=(start-n)/3600000;if(diff<Number(db.settings.hours)){alert('По указанному времени предупреждение позднее установленного срока. Выбери «Отмена поздно».');return}}db.sessions.push({id:crypto.randomUUID(),childId,date,time,status,notice,charged,note:document.getElementById('jNote').value,createdAt:new Date().toISOString()});closeModal();save()})}
+function statusText(s){return ({done:'Проведено',early:'Отмена заранее',late:'Отмена поздно',noshow:'Неявка',move:'Перенос'})[s]||s}
+function statusClass(s){return ({done:'green',early:'',late:'amber',noshow:'red',move:''})[s]||''}
+function markToday(item){openSession({childId:item.childId,date:todayISO(),time:item.time})}
+function renderHome(){let today=new Date(),day=days[today.getDay()],items=db.schedule.filter(s=>s.active&&s.day===day).sort((a,b)=>a.time.localeCompare(b.time));document.getElementById('statKids').textContent=db.children.length;document.getElementById('statToday').textContent=items.length;document.getElementById('statMoney').textContent=money(monthSessions().reduce((a,s)=>a+db.settings.rate,0));document.getElementById('statLow').textContent=db.children.filter(c=>balance(c.id)>=0&&balance(c.id)<=2).length;let done=db.sessions.filter(s=>s.date===todayISO()).map(s=>s.id);document.getElementById('todayList').innerHTML=items.length?items.map(s=>{let logged=db.sessions.some(j=>j.date===todayISO()&&j.childId===s.childId&&j.time===s.time);return `<div class="item"><div class="row"><div><div class="name">${esc(s.time)} · ${esc(childName(s.childId))}</div><div class="meta">Остаток: ${balance(s.childId)} занятий</div></div><span class="pill ${logged?'green':''}">${logged?'Отмечено':'Ожидает'}</span></div><div class="actions"><button class="btn ${logged?'secondary':''}" onclick="markToday(${JSON.stringify({childId:s.childId,time:s.time}).replace(/"/g,'&quot;')})">${logged?'Добавить запись':'Отметить'}</button></div></div>`}).join(''):'<div class="empty">На сегодня регулярных занятий нет. Добавь расписание в разделе «Расписание».</div>'}
+function renderChildren(){let q=(document.getElementById('childSearch')?.value||'').toLowerCase();let arr=db.children.filter(c=>c.name.toLowerCase().includes(q));document.getElementById('childrenList').innerHTML=arr.length?arr.map(c=>`<div class="item"><div class="row"><div><div class="name">${esc(c.name)}</div><div class="meta">${esc(c.phone||'Телефон не указан')}</div></div><span class="pill ${balance(c.id)<=2?'amber':'green'}">${balance(c.id)} занятий</span></div><div class="actions"><button class="btn secondary" onclick="openChild('${c.id}')">Изменить</button><button class="btn ghost" onclick="openPackageFor('${c.id}')">Абонемент</button></div></div>`).join(''):'<div class="empty">Пока нет детей. Нажми «Добавить».</div>'}
+function openPackageFor(id){openModal('Новый абонемент',`<label>Ребёнок</label><select id="pChild">${childOptions(id)}</select><label>Количество занятий</label><select id="pCount"><option>4</option><option>8</option><option>12</option></select><label>Дата покупки</label><input id="pDate" type="date" value="${todayISO()}"><label>Сумма оплаты, ₽</label><input id="pPrice" type="number" min="0">`,'Добавить',()=>{let childId=document.getElementById('pChild').value;if(!childId)return alert('Выбери ребёнка');db.packages.push({id:crypto.randomUUID(),childId,count:Number(document.getElementById('pCount').value),date:document.getElementById('pDate').value,price:Number(document.getElementById('pPrice').value)||0});closeModal();save()})}
+function renderSchedule(){let arr=[...db.schedule].sort((a,b)=>dayOrder.indexOf(a.day)-dayOrder.indexOf(b.day)||a.time.localeCompare(b.time));document.getElementById('scheduleList').innerHTML=arr.length?arr.map(s=>`<div class="item"><div class="row"><div><div class="name">${esc(s.day)} · ${esc(s.time)}</div><div class="meta">${esc(childName(s.childId))} · ${s.duration} минут</div></div><span class="pill ${s.active?'green':'amber'}">${s.active?'Активно':'Пауза'}</span></div><div class="actions"><button class="btn secondary" onclick="openSchedule('${s.id}')">Изменить</button><button class="btn ghost" onclick="deleteSchedule('${s.id}')">Удалить</button></div></div>`).join(''):'<div class="empty">Добавь регулярные занятия — они появятся в расписании по дням недели.</div>'}
+function deleteSchedule(id){if(confirm('Удалить занятие из расписания?')){db.schedule=db.schedule.filter(s=>s.id!==id);save()}}
+function renderPackages(){let arr=[...db.packages].sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('packageList').innerHTML=arr.length?arr.map(p=>`<div class="item"><div class="row"><div><div class="name">${esc(childName(p.childId))} · ${p.count} занятий</div><div class="meta">Покупка: ${fmtDate(p.date)} · Оплата: ${money(p.price)}</div></div><span class="pill ${balance(p.childId)<=2?'amber':'green'}">Остаток: ${balance(p.childId)}</span></div></div>`).join(''):'<div class="empty">Покупки абонементов пока не добавлены.</div>'}
+function renderJournal(){let arr=[...db.sessions].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));document.getElementById('journalList').innerHTML=arr.length?arr.map(s=>`<div class="item"><div class="row"><div><div class="name">${fmtDate(s.date)} · ${esc(s.time)} · ${esc(childName(s.childId))}</div><div class="meta">${s.charged?'Списано 1 занятие · '+money(db.settings.rate):'Без списания'}${s.notice?' · Предупреждение: '+esc(s.notice.replace('T',' ')):''}</div></div><span class="pill ${statusClass(s.status)}">${statusText(s.status)}</span></div></div>`).join(''):'<div class="empty">Записей пока нет.</div>'}
+function renderFinance(){let all=db.sessions.filter(s=>s.charged),month=monthSessions();document.getElementById('finMonth').textContent=money(month.length*db.settings.rate);document.getElementById('finAll').textContent=money(all.length*db.settings.rate);document.getElementById('finPaid').textContent=money(db.packages.reduce((a,p)=>a+p.price,0));document.getElementById('finUsed').textContent=all.length;document.getElementById('rateInput').value=db.settings.rate;document.getElementById('hoursInput').value=db.settings.hours}
+function saveSettings(){db.settings.rate=Number(document.getElementById('rateInput').value)||0;db.settings.hours=Number(document.getElementById('hoursInput').value)||6;save();alert('Настройки сохранены')}
+function render(){document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});renderHome();renderChildren();renderSchedule();renderPackages();renderJournal();renderFinance()}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='neurojournal-backup-'+todayISO()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.children||!x.sessions||!x.settings)throw 0;if(confirm('Заменить текущие данные резервной копией?')){db=x;save();alert('Данные восстановлены')}}catch(err){alert('Не удалось прочитать резервную копию')}};r.readAsText(f);e.target.value=''}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
